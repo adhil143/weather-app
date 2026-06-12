@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast — Premium Weather Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="weather-clear">
+    <div class="dashboard-container">
+        
+        <!-- Sidebar: Search and History -->
+        <aside class="sidebar glass">
+            <h1 class="logo"><i class="fa-solid fa-cloud-sun-rain"></i> SkyCast</h1>
+            
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="Search city...">
+                <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            
+            <button id="geo-btn" class="btn-secondary"><i class="fa-solid fa-location-crosshairs"></i> Use Current Location</button>
+            
+            <div class="recent-searches">
+                <h3>Recent Searches</h3>
+                <ul id="history-list">
+                    <!-- Cities loaded dynamically via JS -->
+                </ul>
+            </div>
+
+            <!-- API Key Settings -->
+            <div class="api-key-settings">
+                <button id="settings-toggle-btn" class="settings-toggle"><i class="fa-solid fa-key"></i> API Key Settings</button>
+                <div id="settings-content" class="settings-content hidden">
+                    <p class="settings-desc">Provide an OpenWeatherMap API key to load live weather data.</p>
+                    <input type="password" id="api-key-input" placeholder="Paste your API key here...">
+                    <div class="settings-buttons">
+                        <button id="save-key-btn" class="btn-save">Save</button>
+                        <button id="clear-key-btn" class="btn-clear">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Panel: Weather details -->
+        <main class="main-content">
+            <!-- Demo Mode Banner -->
+            <div id="demo-banner" class="demo-banner glass hidden">
+                <span class="demo-text"><i class="fa-solid fa-circle-info"></i> Running in <strong>Demo Mode</strong> (Mock Data)</span>
+                <button id="demo-setup-btn" class="btn-setup-api">Set API Key</button>
+            </div>
+            <!-- Current Weather Card -->
+            <section class="current-weather glass" id="current-card">
+                <div class="weather-header">
+                    <div>
+                        <h2 id="city-name">Bangalore</h2>
+                        <p id="weather-desc">Scattered Clouds</p>
+                    </div>
+                    <div id="weather-icon-container">
+                        <i class="fa-solid fa-cloud weather-icon"></i>
+                    </div>
+                </div>
+                <div class="temp-display">
+                    <span id="temp-val">28</span>°C
+                </div>
+            </section>
+
+            <!-- Metrics Grid -->
+            <section class="metrics-grid">
+                <div class="metric-card glass">
+                    <i class="fa-solid fa-temperature-half"></i>
+                    <div>
+                        <p class="label">Feels Like</p>
+                        <p class="val" id="feels-like">30°C</p>
+                    </div>
+                </div>
+                <div class="metric-card glass">
+                    <i class="fa-solid fa-droplet"></i>
+                    <div>
+                        <p class="label">Humidity</p>
+                        <p class="val" id="humidity">65%</p>
+                    </div>
+                </div>
+                <div class="metric-card glass">
+                    <i class="fa-solid fa-wind"></i>
+                    <div>
+                        <p class="label">Wind Speed</p>
+                        <p class="val" id="wind">14 km/h</p>
+                    </div>
+                </div>
+                <div class="metric-card glass">
+                    <i class="fa-solid fa-gauge"></i>
+                    <div>
+                        <p class="label">Pressure</p>
+                        <p class="val" id="pressure">1012 hPa</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map Card -->
+            <section class="map-section glass">
+                <div class="map-header">
+                    <h3><i class="fa-solid fa-map-location-dot"></i> Interactive World Map</h3>
+                    <button id="map-mode-btn" class="btn-map-toggle"><i class="fa-solid fa-satellite"></i> Satellite Mode</button>
+                </div>
+                <div id="map-container">
+                    <div id="map"></div>
+                </div>
+            </section>
+
+            <!-- Forecast Chart Area -->
+            <section class="forecast-section glass">
+                <h3>5-Day Temperature Forecast</h3>
+                <div class="chart-container">
+                    <canvas id="forecastChart"></canvas>
+                </div>
+            </section>
+        </main>
+
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>
